@@ -1,20 +1,18 @@
 ---
-import  InfoBox from "../components/InfoBox.svelte";
-import  Layout from "../layouts/layout.astro";
+import InfoBox from "../components/InfoBox.astro";
+import Layout from "../layouts/layout.astro";
 ---
 
 <Layout title="c43721">
-<main class="content">
-	<InfoBox />
-</main>
+  <main class="content">
+    <InfoBox />
+  </main>
 </Layout>
 
 <style>
-	.content {
-		margin: 5vh 1rem;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		min-width: 50vw;
-	}
+  .content {
+    margin: 5vh 1rem;
+    display: flex;
+    justify-content: center;
+  }
 </style>

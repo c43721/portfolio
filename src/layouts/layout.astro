@@ -1,19 +1,26 @@
 ---
 import Head from "../components/Head.astro";
 import Header from "../components/Header.astro";
-import Water from "../components/Water.svelte";
-import Footer from "../components/Footer.svelte";
+import Footer from "../components/Footer.astro";
+import "../styles/base.css";
 
-const { ...props } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const props = Astro.props;
 ---
-<html>
+
+<!doctype html>
+<html lang="en">
   <head>
     <Head {...props} />
   </head>
   <body>
-<Header />
+    <a class="skip-link" href="#content">Skip to main content</a>
+    <Header />
     <slot />
-<Water client:load />
-<Footer />
+    <Footer />
   </body>
 </html>

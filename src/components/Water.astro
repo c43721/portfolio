@@ -1,0 +1,58 @@
+---
+const droplets = Array.from({ length: 65 }, () => {
+  const depth = Math.random();
+  const duration = 11 - depth * 7;
+  return {
+    "--x": `${Math.random() * 100}%`,
+    "--y": `${Math.random() * 120 - 45}%`,
+    "--size": `${12 + depth * 45}%`,
+    "--duration": `${duration}s`,
+    "--delay": `${-Math.random() * duration}s`,
+  };
+});
+---
+
+<div class="water" aria-hidden="true">
+  {droplets.map((drop) => <span style={drop}></span>)}
+</div>
+
+<style>
+  .water {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    inline-size: 1px;
+    block-size: var(--size);
+    background: linear-gradient(transparent, rgb(255 255 255 / 16%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      top: 0;
+      animation: rainfall var(--duration) linear var(--delay) infinite;
+    }
+  }
+
+  @keyframes rainfall {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100vh);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .water {
+      display: none;
+    }
+  }
+</style>

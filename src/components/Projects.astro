@@ -1,0 +1,29 @@
+---
+import Project from "./Project.astro";
+import projects from "../utils/allProjects";
+
+const sortedProjects = [...projects].sort(
+  (a, b) => Number(Boolean(b.starred)) - Number(Boolean(a.starred)),
+);
+---
+
+<h1 id="content" tabindex="-1">Projects</h1>
+
+<ul class="project-list" role="list">
+  {sortedProjects.map((project) => <li><Project {...project} /></li>)}
+</ul>
+
+<style>
+  h1 {
+    text-align: center;
+  }
+
+  .project-list {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+    margin: 0 auto 2rem;
+    padding: 0;
+    inline-size: min(42rem, calc(100% - 2rem));
+  }
+</style>

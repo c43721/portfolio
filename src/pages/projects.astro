@@ -1,10 +1,10 @@
-
 ---
-import Projects from "../components/Projects.svelte";
+import Projects from "../components/Projects.astro";
 import Layout from "../layouts/layout.astro";
 ---
 
 <Layout title="Projects">
-  <Projects client:load />
+  <main>
+    <Projects />
+  </main>
 </Layout>
-

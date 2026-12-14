@@ -1,7 +1,87 @@
 ---
-import Header from "./Header.svelte";
-
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const links = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Projects", path: "/projects" },
+  { name: "GitHub", path: "https://github.com/c43721" },
+];
 ---
 
-<Header currentPath={currentPath} />
+<header>
+  <nav aria-label="Primary">
+    {[false, true].map((mobile) => {
+      const Wrapper = mobile ? "details" : "div";
+      return (
+        <Wrapper class={mobile ? "mobile" : "desktop"}>
+          {mobile && <summary>Menu</summary>}
+          <ul>
+            {links.map(({ name, path }) => (
+              <li><a href={path} aria-current={currentPath === path ? "page" : undefined}>{name}</a></li>
+            ))}
+          </ul>
+        </Wrapper>
+      );
+    })}
+  </nav>
+</header>
+
+<style>
+  header {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  nav {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: 0.25rem 1rem;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  summary {
+    inline-size: fit-content;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-muted);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current="page"] {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 48rem) {
+    .mobile {
+      display: none;
+    }
+
+    .desktop {
+      display: block;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+  }
+</style>
