@@ -1,22 +1,24 @@
 {
   "name": "c43721.github.io",
-  "version": "0.0.1",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "generate-types": "wrangler types"
-  },
+  "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "preview": "cf previews deploy",
+    "generate-types": "cf worker types",
+    "deploy": "cf deploy"
+  },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.2.3",
-    "@astrojs/svelte": "^9.0.1",
-    "astro": "^7.2.4",
-    "svelte": "^5.56.10",
-    "typescript": "^6.0.3",
-    "wrangler": "^4.125.0"
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/svelte": "^9.1.7",
+    "astro": "^7.5.1",
+    "svelte": "^5.61.0",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
-    "sass-embedded": "^1.103.1"
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "cf": "^1.1.0",
+    "sass-embedded": "^1.109.0"
   }
 }
