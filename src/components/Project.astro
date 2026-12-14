@@ -6,11 +6,13 @@ const { title, description, category, stack, starred = false } = Astro.props;
 
 <details class:list={["project", { starred }]}>
   <summary>
-    <strong>{title}</strong>
-    {starred && <span class="featured">Featured</span>}
+    <span class="summary-content">
+      <strong class="title">{title}</strong>
+      <span class="category">{category}</span>
+      {starred && <span class="featured">Featured</span>}
+    </span>
   </summary>
   <div class="project-details">
-    <p class="category">{category}</p>
     <strong>Stack:</strong>
     <ul>
       {stack.map((technology) => <li>{technology}</li>)}
@@ -33,22 +35,70 @@ const { title, description, category, stack, starred = false } = Astro.props;
   }
 
   summary {
+    position: relative;
     padding: 0.75rem 1rem;
     border-radius: inherit;
     font-size: 1.2rem;
     cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: 50%;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-inline-end: 2px solid currentColor;
+    border-block-end: 2px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .project[open] > summary::before {
+    transform: translateY(-30%) rotate(225deg);
   }
 
   summary:focus-visible {
     outline-offset: -4px;
   }
 
-  summary:hover strong {
+  summary:hover .title {
     text-decoration: underline;
   }
 
+  .summary-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: 1rem;
+  }
+
+  .title {
+    justify-self: start;
+  }
+
+  .category {
+    justify-self: center;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .project[open] .category {
+    opacity: 1;
+    visibility: visible;
+  }
+
   .featured {
-    margin-inline-start: 0.5em;
+    justify-self: end;
     color: var(--color-featured);
     font-size: 0.85rem;
     font-weight: 700;
@@ -58,16 +108,39 @@ const { title, description, category, stack, starred = false } = Astro.props;
     padding: 0 1rem 1rem;
   }
 
-  .category {
-    color: var(--color-muted);
-    font-size: 0.95rem;
-  }
-
   .project-details > :first-child {
     margin-block-start: 0;
   }
 
   .project-details > :last-child {
     margin-block-end: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .category {
+      transition: opacity 170ms ease-out, visibility 170ms allow-discrete;
+    }
+
+    summary::before {
+      transition: transform 170ms ease-out;
+    }
+
+    /* Browsers without intrinsic size transitions keep the native toggle. */
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+      .project::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+        transition:
+          block-size 280ms ease-in-out,
+          content-visibility 280ms allow-discrete,
+          opacity 200ms ease-out;
+      }
+
+      .project:not([open])::details-content {
+        block-size: 0;
+        opacity: 0;
+      }
+    }
   }
 </style>

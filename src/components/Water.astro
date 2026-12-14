@@ -1,15 +1,19 @@
 ---
-const droplets = Array.from({ length: 65 }, () => ({
-  x: Math.random() * 100,
-  y: Math.random() * 120 - 45,
-  size: 12 + Math.random() * 45,
-}));
+const droplets = Array.from({ length: 65 }, () => {
+  const depth = Math.random();
+  const duration = 11 - depth * 7;
+  return {
+    "--x": `${Math.random() * 100}%`,
+    "--y": `${Math.random() * 120 - 45}%`,
+    "--size": `${12 + depth * 45}%`,
+    "--duration": `${duration}s`,
+    "--delay": `${-Math.random() * duration}s`,
+  };
+});
 ---
 
 <div class="water" aria-hidden="true">
-  {droplets.map(({ x, y, size }) => (
-    <span style={{ "--x": `${x}%`, "--y": `${y}%`, "--size": `${size}%` }}></span>
-  ))}
+  {droplets.map((drop) => <span style={drop}></span>)}
 </div>
 
 <style>
@@ -32,13 +36,17 @@ const droplets = Array.from({ length: 65 }, () => ({
 
   @media (prefers-reduced-motion: no-preference) {
     span {
-      animation: drift 4s ease-out;
+      top: 0;
+      animation: rainfall var(--duration) linear var(--delay) infinite;
     }
   }
 
-  @keyframes drift {
+  @keyframes rainfall {
     from {
-      transform: translateY(-40%);
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100vh);
     }
   }
 
