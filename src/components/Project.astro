@@ -1,0 +1,73 @@
+---
+import type Props from "../utils/project";
+
+const { title, description, category, stack, starred = false } = Astro.props;
+---
+
+<details class:list={["project", { starred }]}>
+  <summary>
+    <strong>{title}</strong>
+    {starred && <span class="featured">Featured</span>}
+  </summary>
+  <div class="project-details">
+    <p class="category">{category}</p>
+    <strong>Stack:</strong>
+    <ul>
+      {stack.map((technology) => <li>{technology}</li>)}
+    </ul>
+    {/* Descriptions are trusted HTML from the repository's project catalog. */}
+    <p set:html={description} />
+  </div>
+</details>
+
+<style>
+  .project {
+    border-radius: 0.3em;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+  }
+
+  .starred {
+    border: 2px solid var(--color-featured);
+  }
+
+  summary {
+    padding: 0.75rem 1rem;
+    border-radius: inherit;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  summary:focus-visible {
+    outline-offset: -4px;
+  }
+
+  summary:hover strong {
+    text-decoration: underline;
+  }
+
+  .featured {
+    margin-inline-start: 0.5em;
+    color: var(--color-featured);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .project-details {
+    padding: 0 1rem 1rem;
+  }
+
+  .category {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+  }
+
+  .project-details > :first-child {
+    margin-block-start: 0;
+  }
+
+  .project-details > :last-child {
+    margin-block-end: 0;
+  }
+</style>

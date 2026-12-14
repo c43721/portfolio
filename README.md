@@ -1,3 +1,3 @@
 # c43721.dev
 
-My personal portfolio. Written in Svelte and TS, using SCSS for styling.
+My personal portfolio. Built with Astro, TypeScript, and plain CSS.

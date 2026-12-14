@@ -1,0 +1,51 @@
+:root {
+  --color-page: #07577e;
+  --color-on-page: #ffffff;
+  --color-surface: #f4f7fa;
+  --color-text: #172635;
+  --color-muted: #425568;
+  --color-link: #075487;
+  --color-link-hover: #083957;
+  --color-on-accent: #ffffff;
+  --color-divider: #74889b;
+  --color-featured: #875b00;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  font-family: "Lato", sans-serif;
+  line-height: 1.5;
+  background-color: var(--color-page);
+  color: var(--color-on-page);
+}
+
+a {
+  color: var(--color-link);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+:where(a, summary):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-surface);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}

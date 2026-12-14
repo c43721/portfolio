@@ -1,97 +1,71 @@
 ---
-	import Divider from '../components/Divider.svelte';
-  import Avatar from '../components/Avatar.svelte';
-  import Layout from '../layouts/layout.astro';
+import Avatar from "../components/Avatar.astro";
+import Divider from "../components/Divider.astro";
+import Layout from "../layouts/layout.astro";
 ---
 
 <Layout title="About">
-<main class="container">
-	<section class="content">
-		<div class="header">
-        <Avatar scale={75} src="/ProfilePicture.png" />
-			<span class="name">c43721</span>
-		</div>
+  <main class="container">
+    <div class="header">
+      <Avatar scale={75} src="/ProfilePicture.png" />
+      <h1 id="content" tabindex="-1">c43721</h1>
+    </div>
 
-		<span class="divider">
-			<Divider />
-		</span>
+    <Divider />
 
-		<section class="description">
-			Hello! I'm a professional Software Engineer with a strong focus on backed, using tools like C#
-			and .NET, TypeScript and JavaScript, Rust and Cloudflare Workers, and deploying these projects
-			with Docker and Nginx.
-
-			<br /> <br />
-
-			I've been doing professional engineering for five years, and extending that with another 3
-			years of hobby experience. I started with Java, and worked myself up to JavaScript,
-			TypeScript and C#. Most of my <a href="/projects">open source projects</a> are written in
-			TypeScript and deployed using Docker.
-
-			<br /> <br />
-
-        If you want to get in touch with me, you're free to{" "}
-			<a href="mailto:c43721@c43721.dev">send me an email</a>. If you wish to explore my projects in
-			more detail, head to my <a href="https://github.com/c43721" target="_blank">Github</a>.
-		</section>
-	</section>
+    <div class="description">
+      <p>
+        Hello! I'm a professional Software Engineer with a strong focus on backend, using tools like C#
+        and .NET, TypeScript and JavaScript, Rust and Cloudflare Workers, and deploying these projects
+        with Docker and Nginx.
+      </p>
+      <p>
+        I've been doing professional engineering for five years, and extending that with another 3
+        years of hobby experience. I started with Java, and worked myself up to JavaScript,
+        TypeScript and C#. Most of my <a href="/projects">open source projects</a> are written in
+        TypeScript and deployed using Docker.
+      </p>
+      <p>
+        If you want to get in touch with me, you're free to
+        <a href="mailto:c43721@c43721.dev">send me an email</a>. If you wish to explore my projects in
+        more detail, head to my <a href="https://github.com/c43721" target="_blank">GitHub</a>.
+      </p>
+    </div>
   </main>
 </Layout>
 
-<style lang="scss">
-	@import '../styles/base';
+<style>
+  .container {
+    inline-size: min(42rem, calc(100% - 2rem));
+    box-sizing: border-box;
+    margin: 1rem auto 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border-radius: 0.3em;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
 
-	$scale: 75px;
-	$linkColor: #007bff;
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-block-end: 1rem;
+  }
 
-	@media screen and (max-width: 800px) {
-		.content {
-			width: 80vw !important;
-		}
-	}
+  h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    overflow-wrap: anywhere;
+  }
 
-	.container {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 15px;
-	}
+  .description {
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
 
-	.divider {
-		padding: 15px;
-	}
-	.name {
-		font-weight: bold;
-		font-size: 2.25rem;
-	}
-
-	.header {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 15px;
-	}
-
-	.content {
-		width: 50vw;
-		background-color: $primary;
-		padding: 20px;
-		border-radius: 0.3em;
-	}
-
-	.description {
-		padding: 20px;
-		text-align: justify;
-		line-height: 2;
-		font-size: 1.05rem;
-	}
-
-	a {
-		text-decoration: none;
-		color: $linkColor;
-
-		&:hover {
-			text-decoration: underline;
-		}
-	}
+  .description > :last-child {
+    margin-block-end: 0;
+  }
 </style>

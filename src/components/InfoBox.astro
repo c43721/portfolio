@@ -1,0 +1,59 @@
+---
+import Avatar from "./Avatar.astro";
+import ButtonLink from "./ButtonLink.astro";
+import Divider from "./Divider.astro";
+---
+
+<div class="container">
+  <div class="intro">
+    <Avatar src="/ProfilePicture.png" />
+    <h1 id="content" tabindex="-1">c43721</h1>
+  </div>
+
+  <p class="description">
+    I am a full-stack engineer who loves using the latest and greatest.
+  </p>
+
+  <Divider />
+
+  <div class="bottom">
+    <p>Go explore my projects!</p>
+    <ButtonLink text="Explore Projects" href="/projects" />
+  </div>
+</div>
+
+<style>
+  .container {
+    inline-size: min(100%, 40rem);
+    box-sizing: border-box;
+    padding: clamp(1rem, 4vw, 2rem);
+    border-radius: 0.5em;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 3rem;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    color: var(--color-muted);
+    text-align: center;
+    font-size: 1.15rem;
+  }
+
+  .bottom {
+    text-align: center;
+    font-weight: 700;
+  }
+</style>

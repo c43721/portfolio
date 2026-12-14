@@ -1,0 +1,50 @@
+---
+const droplets = Array.from({ length: 65 }, () => ({
+  x: Math.random() * 100,
+  y: Math.random() * 120 - 45,
+  size: 12 + Math.random() * 45,
+}));
+---
+
+<div class="water" aria-hidden="true">
+  {droplets.map(({ x, y, size }) => (
+    <span style={{ "--x": `${x}%`, "--y": `${y}%`, "--size": `${size}%` }}></span>
+  ))}
+</div>
+
+<style>
+  .water {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    inline-size: 1px;
+    block-size: var(--size);
+    background: linear-gradient(transparent, rgb(255 255 255 / 16%));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      animation: drift 4s ease-out;
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translateY(-40%);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .water {
+      display: none;
+    }
+  }
+</style>

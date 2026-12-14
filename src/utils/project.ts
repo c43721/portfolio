@@ -1,4 +1,4 @@
-type CategoryType = 'Discord Bot' | 'Website' | 'NPM Package' | 'Other';
+type CategoryType = 'Discord Bot' | 'GitHub Organization' | 'Website' | 'NPM Package' | 'Other';
 
 export default interface IProject {
 	/**
